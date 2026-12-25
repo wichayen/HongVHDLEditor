@@ -1,0 +1,5 @@
+node_modules/
+static/editor.js
+static/timing.css
+HongVHDLEditor.exe
+HongVHDLEditor.old.exe

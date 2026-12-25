@@ -1,0 +1,30 @@
+{
+  "name": "hongvhdleditor",
+  "version": "0.1.0",
+  "description": "HongVHDLEditor: a Notepad++-style editor for VHDL, Verilog and SystemVerilog with diagrams in comments, as one Windows .exe",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc -p . && node scripts/build.mjs",
+    "dev": "node scripts/build.mjs --watch",
+    "test": "vitest run",
+    "exe": "powershell -ExecutionPolicy Bypass -File launcher/build.ps1"
+  },
+  "devDependencies": {
+    "@codemirror/autocomplete": "^6.20.4",
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/search": "^6.7.3",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.5",
+    "@lezer/highlight": "^1.2.5",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "json5": "^2.2.3",
+    "mermaid": "^13.0.0",
+    "obsidian-wavedrom-timing-editor": "github:wichayen/WavedromEditor#8debc8047a436a1ddfcba60f38ee436f4f8d5826",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2",
+    "wavedrom": "^3.11.1"
+  }
+}
