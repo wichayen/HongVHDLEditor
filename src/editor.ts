@@ -5,7 +5,7 @@ import {
 import { bracketMatching, codeFolding, foldAll, foldGutter, foldKeymap, indentOnInput, indentUnit, unfoldAll } from "@codemirror/language";
 import { gotoLine, highlightSelectionMatches, openSearchPanel, search, searchKeymap, selectNextOccurrence } from "@codemirror/search";
 import { Compartment, EditorSelection, EditorState, Extension, Prec, RangeSet, StateEffect, StateField, Text } from "@codemirror/state";
-import { Command, crosshairCursor, drawSelection, dropCursor, EditorView, gutter, GutterMarker, highlightActiveLine, highlightActiveLineGutter, highlightSpecialChars, highlightTrailingWhitespace, highlightWhitespace, keymap, lineNumbers, rectangularSelection } from "@codemirror/view";
+import { Command, crosshairCursor, drawSelection, dropCursor, EditorView, gutter, GutterMarker, highlightActiveLine, highlightActiveLineGutter, highlightSpecialChars, highlightWhitespace, keymap, lineNumbers, rectangularSelection } from "@codemirror/view";
 import { diagrams, EditBlock } from "./diagrams";
 import { language } from "./language";
 import { align, series } from "./textops";
@@ -134,7 +134,7 @@ const base: Extension = [
 const slots = { settings: new Compartment(), lang: new Compartment(), diagrams: new Compartment(), readOnly: new Compartment() };
 const fromSettings = (s: Settings): Extension => [
   EditorState.tabSize.of(s.tab), indentUnit.of(s.spaces ? " ".repeat(s.tab) : "\t"), s.wrap ? EditorView.lineWrapping : [],
-  s.whitespace ? [highlightWhitespace(), highlightTrailingWhitespace()] : [], EditorView.darkTheme.of(s.dark), EditorView.theme({ "&": { fontSize: `${s.size}px` } }),
+  s.whitespace ? highlightWhitespace() : [], EditorView.darkTheme.of(s.dark), EditorView.theme({ "&": { fontSize: `${s.size}px` } }),
 ];
 const showDiagrams = (s: Settings, edit: EditBlock) => (s.diagrams ? diagrams(s.dark, edit) : []);
 
